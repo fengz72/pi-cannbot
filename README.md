@@ -41,7 +41,7 @@ pi install ./pi-cannbot
   `GET /cannbot/api/models/list` 动态拉取并持久化到 Pi 的 `models-store.json`；
   按 `status` 过滤、按 id 去重，不硬编码模型列表，刷新失败时保留已有缓存。
 - **图片**：仅对实测可读图的模型声明 `image`（`deepseek-v4.1-flash`、`qwen3.8-max`、
-  `qwen3.8-flash`、`glm-5.3-flash`），其余保持纯文本。
+  `qwen3.8-flash`、`glm-5.3-flash`、`glm-5.4`），其余保持纯文本。
 - **思考强度**：
   - DeepSeek：使用 `thinkingFormat: "deepseek"`（回放 assistant 历史保留 `reasoning_content`，`off` 发 `thinking: {type:"disabled"}`），支持 `off` / `low` / `medium` / `high` / `xhigh` / `max`。
   - Qwen：`off` 发送 `reasoning_effort: "none"` 关闭思考，支持 `off` 至 `max` 全档位。

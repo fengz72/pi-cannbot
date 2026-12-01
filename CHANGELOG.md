@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6]
+
+- Mark `glm-5.4` as an image input model. It was registered as text-only, so Pi
+  dropped images before sending them (`[model does not support images]`). Models
+  already cached in `models-store.json` pick this up on restore, no re-login
+  needed.
+
 ## [0.1.5]
 
 - Register through Pi's native provider API: `auth.oauth.toAuth` returns the

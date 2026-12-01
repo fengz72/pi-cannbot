@@ -40,6 +40,7 @@ const VISION_MODELS = new Set([
   "qwen3.8-max",
   "qwen3.8-flash",
   "glm-5.3-flash",
+  "glm-5.4",
 ]);
 
 function thinkingMapFor(id: string): ThinkingLevelMap | undefined {

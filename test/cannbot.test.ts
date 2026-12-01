@@ -165,10 +165,15 @@ test("buildModel sets vision, compat, thinking levels, and zero cost", () => {
   const ds = buildModel({ id: "deepseek-v4.1-flash", name: "DS" });
   const qwen = buildModel({ id: "qwen3.8-max", name: "Qwen" });
   const glm = buildModel({ id: "glm-5.3-flash", name: "GLM" });
+  const glm54 = buildModel({ id: "glm-5.4", name: "GLM 5.4" });
   const custom = buildModel({ id: "custom", name: "Custom" });
 
   assert.deepEqual(ds.input, ["text", "image"]);
   assert.deepEqual(qwen.input, ["text", "image"]);
+  // Restoring a text-only glm-5.4 cached in models-store.json (as extension.ts does) must re-enable images.
+  const staleCached = { ...glm54, input: ["text"] as const };
+  assert.deepEqual(glm54.input, ["text", "image"]);
+  assert.deepEqual(buildModel(staleCached).input, ["text", "image"]);
   assert.deepEqual(buildModel({ id: "deepseek-v4-pro", name: "DS Pro" }).input, ["text"]);
   assert.deepEqual(ds.compat, {
     thinkingFormat: "deepseek",
