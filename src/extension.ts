@@ -2,7 +2,6 @@
 
 import { isModelType, type Provider } from "@earendil-works/pi-ai";
 import { openAICompletionsApi } from "@earendil-works/pi-ai/compat";
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 import {
   authenticate,
@@ -78,6 +77,10 @@ export function createCannbotProvider(fetchFn: typeof fetch = cannbotFetch): Pro
   };
 }
 
-export default function piCannbot(pi: ExtensionAPI): void {
+export interface ProviderRegistry {
+  registerProvider(provider: Provider): void;
+}
+
+export default function piCannbot(pi: ProviderRegistry): void {
   pi.registerProvider(createCannbotProvider());
 }
