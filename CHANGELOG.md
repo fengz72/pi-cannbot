@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.7]
+
+- Drop the `@earendil-works/pi-coding-agent` peer and dev dependency by typing
+  the default extension entry with a minimal structural `ProviderRegistry`
+  interface instead of importing `ExtensionAPI`. Hosts such as `pi-foreman`
+  can now depend on `pi-cannbot` directly without pulling in `pi-coding-agent`.
+- Add `"exports": { ".": "./src/extension.ts" }` to `package.json`.
+
 ## [0.1.6]
 
 - Mark `glm-5.4` as an image input model. It was registered as text-only, so Pi
